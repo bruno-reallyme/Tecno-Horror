@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Horror no Aplicativo - Termos Sangrentos</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=UnifrakturCook&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'UnifrakturCook', cursive;
+      background: black;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header, .section {
+      padding: 2rem;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: darkred;
+      text-shadow: 0 0 10px red, 0 0 20px black;
+      animation: glitch 2s infinite;
+    }
+
+    @keyframes glitch {
+      0% { text-shadow: 2px 2px red; }
+      20% { text-shadow: -2px -2px darkred; }
+      40% { text-shadow: 3px 3px black; }
+      60% { text-shadow: -3px -3px red; }
+      80% { text-shadow: 2px -2px darkred; }
+      100% { text-shadow: -2px 2px red; }
+    }
+
+    .btn {
+      background-color: darkred;
+      color: white;
+      padding: 1rem 2rem;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      margin-top: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 0 10px red;
+    }
+
+    .btn:hover {
+      background: crimson;
+      transform: scale(1.05);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .blood-text {
+      color: red;
+      font-size: 1.2rem;
+      text-shadow: 0 0 10px darkred;
+    }
+
+    .filter-section {
+      margin-top: 2rem;
+    }
+
+    select {
+      font-size: 1rem;
+      padding: 0.5rem;
+      background: black;
+      color: red;
+      border: 1px solid darkred;
+      border-radius: 5px;
+    }
+
+    .quote {
+      font-size: 1.4rem;
+      color: #ff0000;
+      margin-top: 2rem;
+      text-shadow: 0 0 10px black;
+    }
+
+    .content {
+      max-width: 800px;
+      margin: auto;
+      padding: 2rem;
+    }
+
+    .blood-drip {
+      width: 100%;
+      height: 20px;
+      background: linear-gradient(to bottom, darkred, black);
+      animation: drip 3s infinite;
+    }
+
+    @keyframes drip {
+      0% { transform: scaleY(1); }
+      50% { transform: scaleY(1.2); }
+      100% { transform: scaleY(1); }
+    }
+
+    .quiz-question {
+      margin: 1rem 0;
+      font-size: 1.2rem;
+    }
+
+    .quiz-option {
+      display: block;
+      margin: 0.5rem 0;
+      cursor: pointer;
+      padding: 0.5rem;
+      border: 1px solid red;
+      border-radius: 5px;
+      background: black;
+      color: white;
+    }
+
+    .quiz-option:hover {
+      background: darkred;
+    }
+
+    .media-section h3 {
+      margin-top: 2rem;
+      color: crimson;
+    }
+
+    .media-item {
+      margin: 1rem 0;
+      padding: 1rem;
+      border-left: 4px solid red;
+      background: #111;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Horror no Aplicativo</h1>
+    <div class="blood-drip"></div>
+    <p class="blood-text">Você aceita os termos sangrentos de uso?</p>
+    <button class="btn" onclick="acceptTerms()">ACEITAR TERMOS DE SANGUE</button>
+  </header>
+
+  <section id="main-content" class="hidden">
+    <div class="quote" id="start-quote">
+      "Ao aceitar, você permitiu que o aplicativo te conheça... melhor do que você mesmo."
+    </div>
+
+    <div class="filter-section">
+      <label for="filter">Escolha uma seção:</label>
+      <select id="filter" onchange="handleFilter(this.value)">
+        <option value="">-- Selecione --</option>
+        <option value="termos">Termos e Condições</option>
+        <option value="citacao">Citação Apavorante</option>
+        <option value="app">Terror Digital</option>
+        <option value="contos">Microcontos de Bruno Reallyme</option>
+        <option value="quiz">Quiz Apavorante</option>
+        <option value="mídia">Livros & Filmes</option>
+        <option value="info">Sobre a Antologia</option>
+      </select>
+    </div>
+
+    <div class="content" id="filter-content"></div>
+  </section>
+
+  <audio id="sfx">
+    <source src="https://www.soundjay.com/button/beep-07.wav" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function acceptTerms() {
+      document.querySelector('header').classList.add('hidden');
+      document.getElementById('main-content').classList.remove('hidden');
+      playSound();
+    }
+
+    function playSound() {
+      const sound = document.getElementById('sfx');
+      sound.currentTime = 0;
+      sound.play();
+    }
+
+    function handleFilter(value) {
+      const content = document.getElementById('filter-content');
+      let html = '';
+      playSound();
+
+      switch(value) {
+        case 'termos':
+          html = `
+            <div class="quote">
+              "Ao clicar em aceitar, você renuncia à sua sanidade."
+            </div>
+            <p>Você concorda em ser vigiado. Você concorda em ser chamado no escuro. Você concorda em receber notificações... do além.</p>
+          `;
+          break;
+        case 'citacao':
+          html = `
+            <div class="quote">
+              "O que você instalou... não pode mais ser desinstalado."
+            </div>
+          `;
+          break;
+        case 'app':
+          html = `
+            <div class="quote">
+              "Seu telefone vibra sozinho. Você ignora. Ele não vai esquecer."
+            </div>
+            <p>Aplicativos malditos, mapas que levam para ruas que não existem, áudios que sussurram nomes à noite. É isso que a antologia revela.</p>
+          `;
+          break;
+        case 'contos':
+          html = `
+            <h2>Microcontos de Terror - Bruno Reallyme</h2>
+            <p><em>"A tela acendeu sozinha. Na notificação, apenas uma frase: ‘ESTOU ATRÁS DE VOCÊ’."</em></p>
+            <p><em>"O celular caiu no chão. A tela rachada mostrava o reflexo de alguém que não estava no quarto."</em></p>
+            <p><em>"Ele deletou o aplicativo maldito. Mesmo assim, continuava recebendo mensagens... enviadas pelo seu próprio número."</em></p>
+          `;
+          break;
+        case 'quiz':
+          html = `
+            <h2>Quiz Apavorante</h2>
+            <div class="quiz-question">1. Qual tecnologia é mais associada a espíritos no folclore urbano?</div>
+            <div class="quiz-option" onclick="alert('Errado... a maldição continua!')">Wi-Fi</div>
+            <div class="quiz-option" onclick="alert('Correto... mas você não devia saber disso!')">Telefone</div>
+            <div class="quiz-option" onclick="alert('Errado... sua alma foi marcada!')">Bluetooth</div>
+
+            <div class="quiz-question">2. Qual filme mostrou uma fita amaldiçoada?</div>
+            <div class="quiz-option" onclick="alert('Errado... está ouvindo passos atrás de você?')">Host</div>
+            <div class="quiz-option" onclick="alert('Correto... mas a maldição já foi transmitida!')">O Chamado</div>
+            <div class="quiz-option" onclick="alert('Errado... cuidado com o próximo clique!')">Unfriended</div>
+
+            <div class="quiz-question">3. Qual destes poderia ser considerado um "aplicativo do inferno"?</div>
+            <div class="quiz-option" onclick="alert('Cuidado, ele já está instalado!')">Um app que nunca fecha</div>
+            <div class="quiz-option" onclick="alert('Exato... ele já sabe onde você está!')">Um app que pede sua localização no escuro</div>
+            <div class="quiz-option" onclick="alert('Errado... mas seu celular vibrou sozinho, não foi?')">Um app sem ícone</div>
+          `;
+          break;
+        case 'mídia':
+          html = `
+            <h2>Livros & Filmes sobre Tecnologia e Terror</h2>
+            <div class="media-section">
+              <h3>📖 Livro: "Cell" - Stephen King</h3>
+              <div class="media-item">
+                Uma estranha transmissão transforma usuários de celular em criaturas violentas. O horror começa em uma simples ligação.
+              </div>
+
+              <h3>📖 Livro: "Feed" - Mira Grant</h3>
+              <div class="media-item">
+                Em um futuro onde blogs e redes sociais são o último fio de verdade, a tecnologia se mistura ao apocalipse zumbi.
+              </div>
+
+              <h3>🎬 Filme: "Unfriended" (2014)</h3>
+              <div class="media-item">
+                Um grupo de amigos é atormentado online por uma presença sobrenatural durante uma chamada de vídeo.
+              </div>
+
+              <h3>🎬 Filme: "Host" (2020)</h3>
+              <div class="media-item">
+                Uma sessão espírita feita por Zoom durante a pandemia dá errado e conecta as participantes ao mal.
+              </div>
+            </div>
+          `;
+          break;
+        case 'info':
+          html = `
+            <h2>Sobre a Antologia</h2>
+            <p><strong>Horror no Aplicativo</strong> é uma antologia da Editora Cemitério das Letras, organizada por <strong>Carlos Castelo</strong>, com página desenvolvida por <strong>Bruno Reallyme</strong>. Cada conto explora como a tecnologia pode se tornar um veículo para o medo absoluto.</p>
+          `;
+          break;
+        default:
+          html = '';
+      }
+
+      content.innerHTML = html;
+    }
+  </script>
+</body>
+</html>
